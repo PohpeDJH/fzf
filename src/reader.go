@@ -290,7 +290,7 @@ func (r *Reader) readFiles(roots []string, opts walkerOpts, ignores []string) bo
 		sep = "/"
 	}
 	for _, ignore := range ignores {
-		if strings.ContainsRune(ignore, os.PathSeparator) {
+		if strings.Contains(ignore, sep) {
 			if strings.HasPrefix(ignore, sep) {
 				ignoresSuffix = append(ignoresSuffix, ignore)
 			} else {
